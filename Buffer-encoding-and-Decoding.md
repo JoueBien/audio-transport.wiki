@@ -1,0 +1,132 @@
+# Encoders
+
+This library includes several utilities to encode values into a buffer that can be sent in messages.
+
+## Encoding integers
+
+```typescript
+import { intEncoder } from "@joue-bien/audio-transport";
+
+// Encoded to 4 bytes.
+const buffer = intEncoder.encode(123);
+
+// Encoded to 1 byte.
+const buffer = intEncoder.encode8Bit(123);
+
+// Encoded a number/bigInt into 8 bytes.
+const buffer = intEncoder.encode8Bit(BigInt(123));
+```
+
+## Encoding floats
+
+```typescript
+import { floatEncoder } from "@joue-bien/audio-transport";
+
+// Encoded to 4 bytes.
+const buffer = floatEncoder.encode(123.1);
+```
+
+## Encoding strings
+
+```typescript
+import { stringEncoder } from "@joue-bien/audio-transport";
+
+// Encoded to 4 byte aligned. Padding is added to the end of strings to align the string to 4 byte blocks.
+// Encoded to 16 bytes.
+const buffer = stringEncoder.encodePadded("this is string");
+
+// Encoded to 14 bytes.
+const buffer = stringEncoder.encodePadded("this is string");
+
+// Encoded characters into a buffer.
+// Encoded to 2 bytes.
+const buffer = stringEncoder.encodePadded("th");
+
+// Take a regular string and add a null terminator, before encoding it into a buffer.
+// Encoded to 15 bytes - the last byte is null (0).
+const buffer = stringEncoder.encodeTerminated("this is string");
+```
+
+## Encoding buffers
+
+```typescript
+import { bufferEncoder } from "@joue-bien/audio-transport";
+// Encode buffer into single value. The buffers size is prefixed as a 4 byte int. Padding is added to the end of buffer to align it to 4 byte blocks.
+bufferEncoder.encodePadded(
+  // Any buffer data.
+  Buffer.concat([
+    intToBuffer(12134),
+    floatToBuffer(1234.1234),
+    stringToPaddedBuffer("athing"),
+  ])
+);
+```
+
+# Decoders
+
+This library includes several utilities to decode values from a buffer into a value.
+
+Each decoder will return a unit8Array that contains the value of the buffer with the value removed. This allows you to chain decoders together to get multiple values.
+
+## Decoding integers
+
+```typescript
+import {
+  decodeAndPopInit,
+  decodeAndPopInit8Bit,
+  decodeAndPopInt64Bit,
+} from "@joue-bien/audio-transport";
+
+// Decode an int, stored in 4 bytes.
+const { number, unit8Array } = decodeAndPopInit(buffer);
+
+// Decode an int, stored in 1 byte.
+const { number, unit8Array } = decodeAndPopInit8Bit(buffer);
+
+// Decode an bigInt, stored in 8 bytes.
+const { number, unit8Array } = decodeAndPopInt64Bit(buffer);
+```
+
+## Decoding floats
+
+```typescript
+import { decodeAndPopFloat } from "@joue-bien/audio-transport";
+// Decode a float stored, in 4 bytes.
+const { number, unit8Array } = decodeAndPopFloat(buffer);
+```
+
+## Decoding strings
+
+```typescript
+import {
+  decodeAndPopPaddedString,
+  decodeAndPopChars,
+  decodeAndPopTerminatedString,
+} from "@joue-bien/audio-transport";
+
+// Decode a string, string aligned and padded to 4 byte blocks.
+const { str, unit8Array } = decodeAndPopPaddedString(buffer);
+
+// Decode 2 characters into a string
+const { str, unit8Array } = decodeAndPopChars(buffer, 2);
+
+// Decode a string with a null terminator at the end.
+const { str, unit8Array } = decodeAndPopTerminatedString(buffer);
+```
+
+## Decoding buffers
+
+```typescript
+import { decodeAndPopPaddedBuffer } from "@joue-bien/audio-transport";
+// Decode a blob into a unit 8 array. Note the size of the buffer must be a 4 byte int at the start of the input buffer.
+const { blob, unit8Array } = decodeAndPopPaddedBuffer(buffer);
+```
+
+## Decoding bytes
+
+`decodeAndPopBytes` is used to access arbitrary number of bytes at the start of a buffer.
+This is particularly useful if you need to remove padding or decode bits.
+
+```typescript
+const { bytes, unit8Array } = decodeAndPopBytes(buf2, 2);
+```
