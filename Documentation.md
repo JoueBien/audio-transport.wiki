@@ -4,7 +4,9 @@ A typescript library for sending audio control messages over various network pro
 The library is primarily focused on providing a base UDP transport and utilities to assist in building tools that can send and receive Open Sound Control or network Midi messages.
 
 # Install
+```bash
 npm install @joue-bien/audio-transport
+```
 
 # Further reading
 * [dgram](https://nodejs.org/api/dgram.html) - Node's socket Documentation.
