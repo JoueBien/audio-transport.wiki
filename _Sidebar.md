@@ -9,6 +9,7 @@
 * [Buffer Encoding and Decoding](https://github.com/JoueBien/audio-transport/wiki/Buffer-Encoding-and-Decoding)
 * [Bit Manipulation](https://github.com/JoueBien/audio-transport/wiki/Bit-Manipulation)
 * [Timestamps](https://github.com/JoueBien/audio-transport/wiki/Timestamps)
+* [Counter Factory](https://github.com/JoueBien/audio-transport/wiki/Counter-Factory)
 
 ### Other
 * [ Subscriber List ](https://github.com/JoueBien/audio-transport/wiki/Subscriber-List) 
