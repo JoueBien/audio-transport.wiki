@@ -113,6 +113,32 @@ const deepCopy = bits.buffer; // Outputs [3] as buffer.
 const deepCopy = bits.unit8Array; // Outputs [3] as Unit8Array.
 ```
 
+# Comparing an SBitsArray
+
+The `.equals` function provides a way to check whether the values within two `SBitsArray` match. This is a deep equality rather than checking whether the two references match.
+
+Using `from` and `to`, you can also check whether a sub-portion of the two `SBitsArray` match.
+
+```ts
+one.equals(one); // true
+one.equals(two); // false
+two.equals(three); // true
+two.equals(three, { from: 0, to: 4 }); // true
+
+// Fiddernt size sub array
+two.equals(four, { from: 4, to: 7 }); // true
+two.equals(four, { from: 0, to: 0 }); // true
+
+// With no from
+two.equals(four, { to: 4 }); // true
+
+// With no to
+two.equals(four, { from: 1 }); // false
+```
+
+**Note**: `.equals`  is designed for speed. It doesn't validate whether `from` and `to` are within bounds or if `to` is larger than `from`. Providing bad input may result in undefined behaviour. 
+
+
 # Endianness
 
 An `SBitsArray` that represents floats or integers will need to have there buffer or Unit8Array reversed to get the bits in the correct order.
