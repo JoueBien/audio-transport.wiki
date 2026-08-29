@@ -125,7 +125,7 @@ one.equals(two); // false
 two.equals(three); // true
 two.equals(three, { from: 0, to: 4 }); // true
 
-// Fiddernt size sub array
+// Different size sub array
 two.equals(four, { from: 4, to: 7 }); // true
 two.equals(four, { from: 0, to: 0 }); // true
 
