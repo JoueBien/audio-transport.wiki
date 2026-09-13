@@ -13,6 +13,10 @@ const buffer = intEncoder.encode(123);
 // Encoded to 1 byte.
 const buffer = intEncoder.encode8Bit(123);
 
+// Encode to 2 bytes
+// New in "0.0.10"
+const buffer = intEncoder.encode16Bit(4000);
+
 // Encoded a number/bigInt into 8 bytes.
 const buffer = intEncoder.encode8Bit(BigInt(123));
 ```
@@ -75,6 +79,7 @@ import {
   decodeAndPopInit,
   decodeAndPopInit8Bit,
   decodeAndPopInt64Bit,
+  decodeAndPopInit16Bit,
 } from "@joue-bien/audio-transport";
 
 // Decode an int, stored in 4 bytes.
@@ -82,6 +87,10 @@ const { number, unit8Array } = decodeAndPopInit(buffer);
 
 // Decode an int, stored in 1 byte.
 const { number, unit8Array } = decodeAndPopInit8Bit(buffer);
+
+// Decode an int, stored in 2 bytes.
+// New in "0.0.10"
+const { number, unit8Array } = decodeAndPopInit16Bit(buffer)
 
 // Decode an bigInt, stored in 8 bytes.
 const { number, unit8Array } = decodeAndPopInt64Bit(buffer);
