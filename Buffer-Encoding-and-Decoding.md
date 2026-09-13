@@ -2,6 +2,8 @@
 
 This library includes several utilities to encode values into a buffer that can be sent in messages.
 
+> **A note on Buffer**: Buffer may not always align to single bytes. It may instead align to 4 or 8 bytes which can cause a number of issues with this packages decoders. The decoders assume the input of bytes is always single byte aligned. I recommend shallow copying any raw Buffers to Unit8Array with `new Unit8Array(buffer);` to avoid any unexpected errors. You will also need to convert other sizes of Unit Arrays to Unit8Array for these functions to work correctly.
+
 ## Encoding integers
 
 ```typescript
