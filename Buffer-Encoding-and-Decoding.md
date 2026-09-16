@@ -6,6 +6,8 @@ This library includes several utilities to encode values into a buffer that can 
 
 ## Encoding integers
 
+> **Warn** there are a few issues currently with encoding and decoding signed and unsigned ints. I am working to resolve this for v1.0.0.
+
 ```typescript
 import { intEncoder } from "@joue-bien/audio-transport";
 
