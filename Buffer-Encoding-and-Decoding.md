@@ -4,9 +4,9 @@ This library includes several utilities to encode values into a buffer that can 
 
 > **A note on Buffer**: Buffer may not always align to single bytes. It may instead align to 4 or 8 bytes which can cause a number of issues with this packages decoders. The decoders assume the input of bytes is always single byte aligned. I recommend shallow copying any raw Buffers to Unit8Array with `new Unit8Array(buffer);` to avoid any unexpected errors. You will also need to convert other sizes of Unit Arrays to Unit8Array for these functions to work correctly.
 
-## Encoding integers
-
-> **Warn** there are a few issues currently with encoding and decoding signed and unsigned ints. I am working to resolve this for v1.0.0.
+## Encoding integers (Signed)
+Encoded positive/negative integers.
+> **Note** in versions before 1.0.0, the int encoders used a mix of signed and unsigned which caused issues decoding/encoding values.
 
 ```typescript
 import { intEncoder } from "@joue-bien/audio-transport";
@@ -22,8 +22,28 @@ const buffer = intEncoder.encode8Bit(123);
 const buffer = intEncoder.encode16Bit(4000);
 
 // Encoded a number/bigInt into 8 bytes.
-const buffer = intEncoder.encode8Bit(BigInt(123));
+const buffer = intEncoder.encode64Bit(BigInt(123));
 ```
+
+## Encoding integers (Unsigned)
+In the case you need all the encoded bits to be a positive number use the unsigned version.
+Node doesn't support unsigned BigInt so there is no encoder/decoder for it. 
+Available in 1.0.0 or later.
+
+```typescript
+import { unsignedIntEncoder} from "@joue-bien/audio-transport";
+
+// Encoded to 4 bytes.
+const buffer = unsignedIntEncoder.encode(123);
+
+// Encoded to 1 byte.
+const buffer = unsignedIntEncoder.encode8Bit(123);
+
+// Encode to 2 bytes
+// New in "0.0.10"
+const buffer = unsignedIntEncoder.encode16Bit(4000);
+```
+
 
 ## Encoding floats
 
@@ -43,12 +63,10 @@ import { stringEncoder } from "@joue-bien/audio-transport";
 // Encoded to 16 bytes.
 const buffer = stringEncoder.encodePadded("this is string");
 
-// Encoded to 14 bytes.
-const buffer = stringEncoder.encodePadded("this is string");
 
 // Encoded characters into a buffer.
 // Encoded to 2 bytes.
-const buffer = stringEncoder.encodePadded("th");
+const buffer = stringEncoder.encodeChars("th");
 
 // Take a regular string and add a null terminator, before encoding it into a buffer.
 // Encoded to 15 bytes - the last byte is null (0).
@@ -76,7 +94,9 @@ This library includes several utilities to decode values from a buffer into a va
 
 Each decoder will return a unit8Array that contains the value of the buffer with the value removed. This allows you to chain decoders together to get multiple values.
 
-## Decoding integers
+## Decoding integers (Signed)
+Decoding positive/negative integers.
+> **Note** in versions before 1.0.0, the int encoders used a mix of signed and unsigned which caused issues decoding/encoding values.
 
 ```typescript
 import {
@@ -98,6 +118,30 @@ const { number, unit8Array } = decodeAndPopInit16Bit(buffer)
 
 // Decode an bigInt, stored in 8 bytes.
 const { number, unit8Array } = decodeAndPopInt64Bit(buffer);
+```
+
+## Decoding integers (Unsigned)
+In the case you need all the decoded bits to be a positive number use the unsigned version.
+Node doesn't support unsigned BigInt so there is no encoder/decoder for it. 
+Available in 1.0.0 or later.
+
+```typescript
+import {
+  decodeAndPopUnsignedInit,
+  decodeAndPopUnsignedInit8Bit,
+  decodeAndPopUnsignedInit16Bit,
+} from "@joue-bien/audio-transport";
+
+// Decode an int, stored in 4 bytes.
+const { number, unit8Array } = decodeAndPopUnsignedInit(buffer);
+
+// Decode an int, stored in 1 byte.
+const { number, unit8Array } = decodeAndPopUnsignedInit8Bit(buffer);
+
+// Decode an int, stored in 2 bytes.
+// New in "0.0.10"
+const { number, unit8Array } = decodeAndPopUnsignedInit16Bit(buffer)
+
 ```
 
 ## Decoding floats
