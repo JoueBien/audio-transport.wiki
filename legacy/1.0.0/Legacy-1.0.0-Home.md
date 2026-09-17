@@ -12,7 +12,7 @@ npm install @joue-bien/audio-transport
 
 # Table of Contents
 
-- [Overview](https://github.com/JoueBien/audio-transport/wiki)
+- [Overview](https://github.com/JoueBien/audio-transport/wiki/Legacy-1.0.0-Home)
 
 ## Transports
 
