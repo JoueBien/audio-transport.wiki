@@ -21,4 +21,4 @@
 
 ### Legacy Veresions
 
-- [1.0.0 to 0.0.1](https://github.com/JoueBien/audio-transport/wiki/legacy/1.0.0)
+- [1.0.0 to 0.0.1](https://github.com/JoueBien/audio-transport/wiki/Legacy-1.0.0-Home)
