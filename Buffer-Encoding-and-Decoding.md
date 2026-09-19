@@ -164,13 +164,21 @@ import {
 } from "@joue-bien/audio-transport";
 
 // Decode a string, string aligned and padded to 4 byte blocks.
-const { str, unit8Array } = decodeAndPopPaddedString(buffer);
+const { 
+  str, 
+  unit8Array,
+  popped, // How many bytes were popped including the padding.
+} = decodeAndPopPaddedString(buffer);
 
 // Decode 2 characters into a string
 const { str, unit8Array } = decodeAndPopChars(buffer, 2);
 
 // Decode a string with a null terminator at the end.
-const { str, unit8Array } = decodeAndPopTerminatedString(buffer);
+const { 
+  str, 
+  unit8Array,
+  popped, // How many bytes were popped including the null terminator.
+} = decodeAndPopTerminatedString(buffer);
 ```
 
 ## Decoding buffers
@@ -181,11 +189,35 @@ import { decodeAndPopPaddedBuffer } from "@joue-bien/audio-transport";
 const { blob, unit8Array } = decodeAndPopPaddedBuffer(buffer);
 ```
 
+
 ## Decoding bytes
 
 `decodeAndPopBytes` is used to access arbitrary number of bytes at the start of a buffer.
 This is particularly useful if you need to remove padding or decode bits.
 
 ```typescript
+import {
+  decodeAndPopBytes
+} from "@joue-bien/audio-transport";
+
 const { bytes, unit8Array } = decodeAndPopBytes(buf2, 2);
 ```
+
+`decodeAndPopTerminatedBytes` is use to decode an arbitrary number of bytes that are terminated with a known byte.
+
+```typescript
+import {
+  decodeAndPopTerminatedBytes
+} from "@joue-bien/audio-transport";
+
+const {
+  bytes, // Bytes before the terminator
+  unit8Array, // Remainder bytes after the terminator
+  popped, // How many bytes were popped including the terminator
+} = decodeAndPopTerminatedBytes({
+  unit8Array: Uint8Array.from([1, 2, 247, 3, 4]),
+  terminator: 247,
+});
+```
+
+
