@@ -21,3 +21,4 @@ import { timestamp } from "@joue-bien/audio-transport";
 
 const nowTime = timestamp.nowRTP32Bit();
 ```
+Available in "2.0.1" or higher.
