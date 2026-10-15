@@ -10,7 +10,7 @@ import { timestamp } from "@joue-bien/audio-transport";
 const nowTime = timestamp.nowRTP64Bit();
 ```
 
-## nowRTP64Bit
+## nowRTP32Bit
 Use `timestamp.nowRTP32Bit` to generate a timestamp suitable for use with RTP Midi.
 
 The timestamp value is returned as a 32bit int. The value consist of the lower 32 bits of a 64 bit timestamp.
