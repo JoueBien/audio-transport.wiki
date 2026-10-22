@@ -3,7 +3,7 @@
 Negative numbers are supported, but min must still be smaller than max.
 
  ```ts
- import { counterFactory } from "@joue-bien/audio-transport";
+ import { counterFactory } from "@joue-bien/audio-transport/utils/counter-factory";
 
  const getNextCounterNumber = counterFactory(0, 16);
  const first = getNextCounterNumber(); // 5
