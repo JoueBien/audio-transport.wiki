@@ -5,7 +5,7 @@ An important part of any audio system server is keeping track of clients and wha
 # Starting the subscriber list
 
 ```typescript
-import { SubscriberList } from "@joue-bien/audio-transport";
+import { SubscriberList } from "@joue-bien/audio-transport/utils/subscriber-list";
 
 const list = new SubscriberList({
   stepInterval: 100,
