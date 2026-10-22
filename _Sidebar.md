@@ -5,7 +5,7 @@
 ### Transports
 
 - [UDP Transport](https://github.com/JoueBien/audio-transport/wiki/UDP-Transport)
-- [UDP Transport Mocks](https://github.com/JoueBien/audio-transport/wiki/UDP-Transport-Mocks)
+- [UDP Transport Testing](https://github.com/JoueBien/audio-transport/wiki/UDP-Transport-Testing)
 
 ### Utils
 
