@@ -18,7 +18,3 @@
 
 - [Subscriber List](https://github.com/JoueBien/audio-transport/wiki/Subscriber-List)
 - [Error Handling](https://github.com/JoueBien/audio-transport/wiki/Error-Handling)
-
-### Legacy Veresions
-
-- [1.0.0 to 0.0.1](https://github.com/JoueBien/audio-transport/wiki/Legacy-1.0.0-Home)
