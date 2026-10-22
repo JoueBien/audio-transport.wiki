@@ -2,7 +2,7 @@
 Javascript does not have a good way to manipulate bits with in a byte without using bit wise operators. To make it easy to assign bits within bytes and words this library supports representing a series of bits in a `SBitsArray`.
 
 ```typescript
-import { SBitsArray } from "@joue-bien/audio-transport";
+import { SBitsArray } from "@joue-bien/audio-transport/utils/sbit-array";
 
 const bits: SBitsArray = new SBitsArray();
 bits[0] = "1";
@@ -13,7 +13,7 @@ bits[0] = "0";
 # Generating SBitsArray from other types
 
 ```typescript
-import { SBitsArray } from "@joue-bien/audio-transport";
+import { SBitsArray } from "@joue-bien/audio-transport/utils/sbit-array";
 // From a string representing a byte.
 const bits = SBitsArray.from("11111111");
 
@@ -36,7 +36,7 @@ const bits = SBitsArray.from(new SBitsArray());
 # Joining multiple SBitsArray into a single SBitsArray
 
 ```typescript
-import { SBitsArray } from "@joue-bien/audio-transport";
+import { SBitsArray } from "@joue-bien/audio-transport/utils/sbit-array";
 const bits = SBitsArray.concat([
   SBitsArray.from("11111111"),
   SBitsArray.from("00000000"),
@@ -48,7 +48,7 @@ const bits = SBitsArray.concat([
 # Getting the number of bits stored
 
 ```typescript
-import { SBitsArray } from "@joue-bien/audio-transport";
+import { SBitsArray } from "@joue-bien/audio-transport/utils/sbit-array";
 const bits = SBitsArray.concat([
   SBitsArray.from("11111111"),
   SBitsArray.from("00000000"),
@@ -62,7 +62,7 @@ const noOfBitsInt = bits.length;
 Note if the length of bits is not divisible by 8, the remainder bits will be left out from this calculation.
 
 ```typescript
-import { SBitsArray } from "@joue-bien/audio-transport";
+import { SBitsArray } from "@joue-bien/audio-transport/utils/sbit-array";
 const bits = SBitsArray.concat([
   SBitsArray.from("11111111"),
   SBitsArray.from("00000000"),
@@ -74,7 +74,7 @@ const noOfBitsInt = bits.byteLength;
 # Converting back to bytes
 
 ```typescript
-import { SBitsArray } from "@joue-bien/audio-transport";
+import { SBitsArray } from "@joue-bien/audio-transport/utils/sbit-array";
 const bits = SBitsArray.concat([
   SBitsArray.from("11111111"),
   SBitsArray.from("00000000"),
@@ -89,7 +89,7 @@ const buffer = bits.unit8Array; // Outputs Unit8Array.
 As `.buffer` and `.unit8Array` will drop bits if they don't fit into bytes. To avoid this behaviour we can fill in the missing bits with `alignBytes` or `alignToBytes` so that all the bits get included when converting back to buffer or a unit array. `alignBytes` will add zeros to the the `SBitsArray` it's called on. `alignToBytes` creates a deep copy and adds the zeros padding to the copy.
 
 ```typescript
-import { SBitsArray } from "@joue-bien/audio-transport";
+import { SBitsArray } from "@joue-bien/audio-transport/utils/sbit-array";
 const bits = SBitsArray.concat([["1", "1"]]);
 console.log(bits.length); // outputs 2
 
